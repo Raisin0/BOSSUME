@@ -1259,6 +1259,15 @@ test("serves published data from site/ and keeps downloader state outside the do
     assert.match(page, /property="og:title" content="BOSSUME Library \| Umamusume Animation Library"/);
     assert.match(page, /property="og:description" content="An unofficial Umamusume fan-made animation archive/);
     assert.match(page, /property="og:url" content="https:\/\/raisin0\.github\.io\/UmaVerse\/"/);
+    const developmentCredits = page.match(
+      /<section class="credit-group" aria-labelledby="credits-development-title">([\s\S]*?)<\/section>/
+    )?.[1];
+    assert.ok(developmentCredits, "Development & Tools credits should be present");
+    assert.match(
+      developmentCredits,
+      /<strong>AI Assistance:<\/strong> AI tools were used as assistants during development, including brainstorming, troubleshooting, and reviewing code\. All project decisions and final changes were reviewed by the project maintainer \(aka Raisin\)\./
+    );
+    assert.doesNotMatch(developmentCredits, /GitHub Copilot|Claude/);
     assert.equal(catalog.length, 231);
     assert.equal(characters.characters.length, 146);
     assert.equal(outfits.outfits.length, 276);
