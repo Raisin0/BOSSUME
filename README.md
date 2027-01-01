@@ -1,8 +1,8 @@
-# 🏇 UmaVerse — Animation Library
+# 🏇 BOSSUME Library — Umamusume Animation Library
 
-An unofficial fan-made archive dedicated to collecting and organizing **Umamusume gacha animations**.
+An unofficial Umamusume fan-made animation archive dedicated to collecting and organizing **gacha animations**.
 
-🌐 [**Visit UmaVerse**](https://raisin0.github.io/UmaVerse/)
+🌐 [**Visit BOSSUME Library**](https://raisin0.github.io/UmaVerse/)
 
 ---
 
@@ -16,7 +16,7 @@ An unofficial fan-made archive dedicated to collecting and organizing **Umamusum
 
 ## 📖 How to Use
 
-1. Open [UmaVerse](https://raisin0.github.io/UmaVerse/).
+1. Open [BOSSUME Library](https://raisin0.github.io/UmaVerse/).
 2. Browse the character archive or use the search feature.
 3. Select a character.
 4. Choose the outfit you want to explore.
@@ -25,11 +25,11 @@ An unofficial fan-made archive dedicated to collecting and organizing **Umamusum
 
 ## ⭐ Support the Project
 
-If you enjoy UmaVerse, consider giving this repository a **star ⭐**!
+If you enjoy BOSSUME Library, consider giving this repository a **star ⭐**!
 
 It helps others discover the project and supports its continued development.
 
-[⭐ Star UmaVerse on GitHub](https://github.com/Raisin0/UmaVerse)
+[⭐ Star BOSSUME Library on GitHub](https://github.com/Raisin0/UmaVerse)
 
 ## ☕ Donations
 
@@ -50,7 +50,7 @@ I didn't create the original animation collection. This project organizes and pr
 
 ## ⚠️ Disclaimer
 
-UmaVerse is an unofficial fan-made project.
+BOSSUME Library is an unofficial Umamusume fan-made animation archive.
 
 Umamusume and its associated intellectual property belong to their respective owners, including Cygames.
 
@@ -58,6 +58,6 @@ This project is not affiliated with, endorsed by, or sponsored by Cygames.
 
 ## 💖 Thank You
 
-Thank you for visiting UmaVerse!
+Thank you for visiting BOSSUME Library!
 
 If you find the archive useful, consider sharing it with other Umamusume fans.

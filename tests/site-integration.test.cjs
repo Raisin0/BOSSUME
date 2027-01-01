@@ -1251,7 +1251,14 @@ test("serves published data from site/ and keeps downloader state outside the do
     ]);
     const settingsScript = await fetch(`${base}/js/settings.js`);
     assert.equal(settingsScript.status, 200, "settings preferences script should be served");
-    assert.match(page, /UmaVerse - Animation Library/);
+    assert.match(page, /BOSSUME Library \| Umamusume Animation Library/);
+    assert.match(page, /name="description" content="BOSSUME Library is an unofficial Umamusume fan-made animation archive/);
+    assert.match(page, /name="theme-color" content="#eef8e4"/);
+    assert.match(page, /class="brand-name">BOSSUME</);
+    assert.match(page, /class="brand-subtitle">Umamusume Animation Library</);
+    assert.match(page, /property="og:title" content="BOSSUME Library \| Umamusume Animation Library"/);
+    assert.match(page, /property="og:description" content="An unofficial Umamusume fan-made animation archive/);
+    assert.match(page, /property="og:url" content="https:\/\/raisin0\.github\.io\/UmaVerse\/"/);
     assert.equal(catalog.length, 231);
     assert.equal(characters.characters.length, 146);
     assert.equal(outfits.outfits.length, 276);
