@@ -1289,7 +1289,7 @@ test("serves published data from site/ and keeps downloader state outside the do
     assert.match(page, /class="brand-subtitle">Umamusume Animation Library</);
     assert.match(page, /property="og:title" content="BOSSUME Library \| Umamusume Animation Library"/);
     assert.match(page, /property="og:description" content="An unofficial Umamusume fan-made animation archive/);
-    assert.match(page, /property="og:url" content="https:\/\/raisin0\.github\.io\/UmaVerse\/"/);
+    assert.match(page, /property="og:url" content="https:\/\/raisin0\.github\.io\/BOSSUME\/"/);
     const developmentCredits = page.match(
       /<section class="credit-group" aria-labelledby="credits-development-title">([\s\S]*?)<\/section>/
     )?.[1];
