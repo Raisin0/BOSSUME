@@ -48,6 +48,10 @@ Thank you for supporting my work!
 
 I didn't create the original animation collection. This project organizes and presents the collected material in a more accessible archive.
 
+## Development & Tools
+
+- **AI Assistance:** AI tools were used as assistants during development, including brainstorming, troubleshooting, and reviewing code. All project decisions and final changes were reviewed by the project maintainer (aka Raisin).
+
 ## ⚠️ Disclaimer
 
 BOSSUME Library is an unofficial Umamusume fan-made animation archive.
