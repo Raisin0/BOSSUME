@@ -2,7 +2,7 @@
 
 An unofficial Umamusume fan-made animation archive dedicated to collecting and organizing **gacha animations**.
 
-🌐 [**Visit BOSSUME Library**](https://raisin0.github.io/UmaVerse/)
+🌐 [**Visit BOSSUME Library**](https://raisin0.github.io/BOSSUME/)
 
 ---
 
