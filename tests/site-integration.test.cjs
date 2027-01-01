@@ -488,6 +488,7 @@ test("uses site/ as the entry point and loads its configuration and assets", asy
   const requests = [];
   const cssProperties = new Map();
   const resolvedAssets = [];
+  const preloadImages = [];
   const themeColor = { setAttribute(name, value) { this[name] = value; } };
   const document = {
     baseURI: "http://127.0.0.1:8000/",
@@ -498,6 +499,16 @@ test("uses site/ as the entry point and loads its configuration and assets", asy
     querySelectorAll() { return resolvedAssets; },
   };
   class FakeImage {
+    constructor() {
+      this.altWasSet = false;
+      preloadImages.push(this);
+    }
+
+    set alt(value) {
+      this.altValue = value;
+      this.altWasSet = true;
+    }
+
     set src(value) {
       this.value = value;
       this.onload();
@@ -522,6 +533,8 @@ test("uses site/ as the entry point and loads its configuration and assets", asy
   await configWindow.siteConfigReady;
 
   assert.deepEqual(requests, ["config/theme.json", "config/assets.json"]);
+  assert.ok(preloadImages.length > 0);
+  assert.ok(preloadImages.every((image) => image.altWasSet && image.altValue === ""));
   assert.equal(configWindow.siteConfig.getAsset("selection.trainingTitle"),
     new URL(siteAssets.selection.trainingTitle, document.baseURI).href);
   assert.equal(themeColor.content, siteTheme.colors.page);

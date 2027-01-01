@@ -89,6 +89,7 @@
     try {
       await new Promise((resolve, reject) => {
         const image = new Image();
+        image.alt = "";
         image.onload = resolve;
         image.onerror = () => reject(new Error(`Image could not be loaded: ${url.pathname}`));
         image.src = url.href;
