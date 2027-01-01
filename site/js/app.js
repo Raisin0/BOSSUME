@@ -842,7 +842,7 @@ function createCharacterCard(character) {
   portrait.setAttribute("aria-hidden", "true");
 
   const image = document.createElement("img");
-  image.alt = "";
+  image.alt = `${character.name} portrait`;
   image.loading = "lazy";
   setImageWithFallback(image, [
     getLocalCharacterImage(character.apiCharacter, "thumb_img"),

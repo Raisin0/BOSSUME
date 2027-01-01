@@ -345,6 +345,7 @@ textarea {
 }
 
 .brand-name {
+  margin: 0;
   font-family: var(--theme-typography-display-family);
   font-size: 19px;
   font-weight: var(--theme-typography-strong-weight);

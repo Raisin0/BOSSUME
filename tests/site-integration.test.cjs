@@ -473,6 +473,17 @@ test("uses site/ as the entry point and loads its configuration and assets", asy
   assert.match(indexMarkup, /href="css\/style\.css"/);
   assert.match(indexMarkup, /src="js\/config\.js"/);
   assert.match(indexMarkup, /src="js\/app\.js"/);
+  assert.equal([...indexMarkup.matchAll(/<h1\b/gi)].length, 1, "the homepage should have exactly one H1");
+  assert.match(indexMarkup, /<h1 class="brand-name">BOSSUME<\/h1>/);
+  const staticImages = [...indexMarkup.matchAll(/<img\b[^>]*>/gi)].map(([markup]) => markup);
+  assert.ok(staticImages.length > 0);
+  assert.ok(
+    staticImages.every((markup) => /\balt\s*=\s*["'][^"']*["']/.test(markup)),
+    "every static homepage image should declare an alt attribute"
+  );
+  assert.match(indexMarkup, /class="brand-mark"[^>]*alt=""[^>]*aria-hidden="true"/);
+  assert.match(indexMarkup, /id="roulette-empty-image"[\s\S]*?alt=""/);
+  assert.match(indexMarkup, /class="empty-state-shop-icon"[\s\S]*?alt=""[\s\S]*?aria-hidden="true"/);
 
   const requests = [];
   const cssProperties = new Map();
@@ -762,6 +773,7 @@ test("loads all archive characters, local images, outfits, and preserves animati
     .querySelectorAll(".character-card")
     .find((card) => card.getAttribute("aria-label").includes("Silence Suzuka"));
   const cardImage = silenceCard.children[0].children[0];
+  assert.equal(cardImage.alt, "Silence Suzuka portrait");
   assert.match(cardImage.src, /data\/umapyoi\/downloads\/Umamusume\/Silence%20Suzuka\/Profile\/thumb_img/);
   cardImage.onerror();
   assert.match(cardImage.src, /data\/umapyoi\/downloads\/Umamusume\/Silence%20Suzuka\/Profile\/sns_icon/);
@@ -793,6 +805,10 @@ test("loads all archive characters, local images, outfits, and preserves animati
     "gallery representatives should use their mapped thumbnail icons"
   );
   assert.ok(
+    specialWeekOptions.every((option) => option.querySelectorAll(".outfit-thumbnail")[0].alt === ""),
+    "outfit category thumbnails should remain decorative"
+  );
+  assert.ok(
     specialWeekOptions.every((option) => option.querySelectorAll(".outfit-category-icon").length === 0),
     "outfit labels should not have the extra category star"
   );
@@ -804,6 +820,7 @@ test("loads all archive characters, local images, outfits, and preserves animati
   assert.match(elementText(profile), /Gonna do 'er best/);
   assert.match(elementText(profile), /My name is Special Week/);
   assert.ok(profile.querySelectorAll(".character-profile-icon").length === 1);
+  assert.equal(profile.querySelectorAll(".character-profile-icon")[0].alt, "Special Week icon");
   assert.match(
     profile.querySelectorAll(".character-profile-icon")[0].src,
     /data\/umapyoi\/downloads\/Umamusume\/Special%20Week\/Profile\/sns_icon/
@@ -832,6 +849,7 @@ test("loads all archive characters, local images, outfits, and preserves animati
   const playerCount = app.playerCalls.length;
   alternateOutfit.dispatch("click");
   assert.equal(app.elements.get("#selection-title").textContent, "Special Week");
+  assert.equal(app.elements.get("#featured-image").alt, "Special Week Racewear artwork");
   assert.strictEqual(
     details.querySelectorAll(".character-profile")[0],
     profile,
